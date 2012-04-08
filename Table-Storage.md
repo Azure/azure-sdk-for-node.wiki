@@ -41,6 +41,8 @@ tableService.queryEntity('tasktable', 'tasksSeattle', '1', function(error, serve
 
 ## getServiceProperties([options], callback)
 
+Gets the properties of a storage account’s Table service, including Windows Azure Storage Analytics.
+
 <dl>
   <dt>[options]</dt>
   <dd>(object) The request options</dd>
@@ -52,6 +54,10 @@ tableService.queryEntity('tasktable', 'tasksSeattle', '1', function(error, serve
 
 ## setServiceProperties(serviceProperties, [options], callback)
 
+Sets the properties of a storage account’s Table service, including Windows Azure Storage Analytics.
+
+You can also use this operation to set the default request version for all incoming requests that do not have a version specified.
+
 <dl>
   <dt>serviceProperties</dt>
   <dd>(object) The service properties</dd>
@@ -61,4 +67,51 @@ tableService.queryEntity('tasktable', 'tasksSeattle', '1', function(error, serve
   <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
   <dt>callback</dt>
   <dd>(function(error, response)) The callback function</dd>
+</dl>
+
+## getTable(table, [options], callback)
+
+Gets a table properties.
+
+<dl>
+  <dt>table</dt>
+  <dd>(string) The table name</dd>
+  <dt>[options]</dt>
+  <dd>(object) The request options</dd>
+  <dt>[options.timeoutIntervalInMs]</dt>
+  <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
+  <dt>callback</dt>
+  <dd>(function(error, tableResult, response)) The callback function</dd>
+</dl>
+
+## createTable(table, [options], callback)
+
+Creates a new table within a storage account.
+
+Create a table with the given table name.  This will return an error if the table already exists.
+
+<dl>
+  <dt>table</dt>
+  <dd>(string) The table name</dd>
+  <dt>[options]</dt>
+  <dd>(object) The request options</dd>
+  <dt>[options.timeoutIntervalInMs]</dt>
+  <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
+  <dt>callback</dt>
+  <dd>(function(error, tableResult, response)) The callback function</dd>
+</dl>
+
+## createTableIfNotExists(table, [options], callback)
+
+Creates a new table within a storage account if it doesnt exists.
+
+<dl>
+  <dt>table</dt>
+  <dd>(string) The table name</dd>
+  <dt>[options]</dt>
+  <dd>(object) The request options</dd>
+  <dt>[options.timeoutIntervalInMs]</dt>
+  <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
+  <dt>callback</dt>
+  <dd>(function(error, created, response)) The callback function</dd>
 </dl>
