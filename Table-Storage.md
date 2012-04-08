@@ -36,3 +36,29 @@ tableService.queryEntity('tasktable', 'tasksSeattle', '1', function(error, serve
     }
 });
 ```
+
+# Methods
+
+## getServiceProperties([options], callback)
+
+<dl>
+  <dt>[options]</dt>
+  <dd>(object) The request options</dd>
+  <dt>[options.timeoutIntervalInMs]</dt>
+  <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
+  <dt>callback</dt>
+  <dd>(function(error, servicePropertiesResult, response)) The callback function</dd>
+</dl>
+
+## setServiceProperties(serviceProperties, [options], callback)
+
+<dl>
+  <dt>serviceProperties</dt>
+  <dd>(object) The service properties</dd>
+  <dt>[options]</dt>
+  <dd>(object) The request options</dd>
+  <dt>[options.timeoutIntervalInMs]</dt>
+  <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
+  <dt>callback</dt>
+  <dd>(function(error, response)) The callback function</dd>
+</dl>
