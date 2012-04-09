@@ -145,3 +145,22 @@ Enumerates the tables in a storage account.
   <dt>callback</dt>
   <dd>(function(error, queryTablesResult, response)) The callback function</dd>
 </dl>
+
+## queryEntity(table, partitionKey, rowKey, [options], callback)
+
+Queries an entity in a table.
+
+<dl>
+  <dt>table</dt>
+  <dd>(string) The table name</dd>
+  <dt>partitionKey</dt>
+  <dd>(string) The partition key</dd>
+  <dt>rowKey</dt>
+  <dd>(string) The row key</dd>
+  <dt>[options]</dt>
+  <dd>(object) The request options</dd>
+  <dt>[options.timeoutIntervalInMs]</dt>
+  <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
+  <dt>callback</dt>
+  <dd>(function(error, tableEntity, response)) The callback function</dd>
+</dl>
