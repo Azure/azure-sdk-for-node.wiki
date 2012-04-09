@@ -164,3 +164,16 @@ Queries an entity in a table.
   <dt>callback</dt>
   <dd>(function(error, tableEntity, response)) The callback function</dd>
 </dl>
+
+## queryEntities(tableQuery, [options], callback)
+
+<dl>
+  <dt>tableQuery</dt>
+  <dd>(TableQuery) The query to perform</dd>
+  <dt>[options]</dt>
+  <dd>(object) The request options</dd>
+  <dt>[options.timeoutIntervalInMs]</dt>
+  <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
+  <dt>callback</dt>
+  <dd>(function(error, queryEntitiesResult, queryEntitiesContinuation, response)) The callback function</dd>
+</dl>
