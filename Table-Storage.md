@@ -115,3 +115,23 @@ Creates a new table within a storage account if it doesnt exists.
   <dt>callback</dt>
   <dd>(function(error, created, response)) The callback function</dd>
 </dl>
+
+## deleteTable(table, [options], callback)
+
+Deletes a table from a storage account.
+
+<dl>
+  <dt>table</dt>
+  <dd>(string) The table name</dd>
+  <dt>[options]</dt>
+  <dd>(object) The request options</dd>
+  <dt>[options.timeoutIntervalInMs]</dt>
+  <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
+  <dt>callback</dt>
+  <dd>(function(error, successful, response)) The callback function</dd>
+</dl>
+
+## queryTables([options], callback)
+
+Enumerates the tables in a storage account.
+
