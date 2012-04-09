@@ -135,3 +135,13 @@ Deletes a table from a storage account.
 
 Enumerates the tables in a storage account.
 
+<dl>
+  <dt>[options]</dt>
+  <dd>(object) The request options</dd>
+  <dt>[options.nextTableName]</dt>
+  <dd>(string) The next table name marker.</dd>
+  <dt>[options.timeoutIntervalInMs]</dt>
+  <dd>(int) The timeout interval, in milliseconds, to use for the request.</dd>
+  <dt>callback</dt>
+  <dd>(function(error, queryTablesResult, response)) The callback function</dd>
+</dl>
