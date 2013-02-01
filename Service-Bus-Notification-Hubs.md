@@ -23,8 +23,8 @@ nh.wns.send("tag1", wnsPayload);
 
 var apnsPayload = {
   "alert" : "You got your emails.",
-   "badge" : 9,
-   "sound" : "bingbong.aiff"
+  "badge" : 9,
+  "sound" : "bingbong.aiff"
 }
 
 nh.apns.send("tag2", apnsPayload, function(err, response) {...});
