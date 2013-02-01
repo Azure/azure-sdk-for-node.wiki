@@ -7,11 +7,11 @@ Below is a quick snippet for how to use the new api. In the snippet below a new 
 var azure = require('azure');
 
 var credentials = {
-  wnsCredential:{
+  wns:{
     packageSid: "...",
     clientSecret: "..."
   },
-  apnsCredential:{
+  apns:{
     keyData: "...",
     certData: "..."
   }
