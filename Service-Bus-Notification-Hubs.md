@@ -10,7 +10,7 @@ var credentials = {
   wnsCredential:{
     packageSid: "...",
     clientSecret: "..."
-  }
+  },
   apnsCredential:{
     keyData: "...",
     certData: "..."
