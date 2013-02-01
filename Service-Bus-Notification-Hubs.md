@@ -18,4 +18,6 @@ var credentials = {
 }
 
 var nh = azure.createNotificationHub('myhub', credentials)
+nh.wns.send("foo", payload);
+nh.apns.send("foo", payload);
 ```
