@@ -17,7 +17,7 @@ var credentials = {
   }
 }
 
-var nhs = azure.createNotificationHubService();
+var nhs = azure.createNotificationHubService(conn);
 var nh = nhs.createNotificationHub('myhub', credentials);
 
 nh.wns.send("tag1", wnsPayload);
