@@ -20,13 +20,20 @@ var credentials = {
 var nhs = azure.createNotificationHubService(conn);
 var nh = nhs.createNotificationHub('myhub', credentials);
 
+var msg = nh.wins.createTileSquarePeekImageAndText01();
+msg.image1src = 'http://foobar.com/dog.jpg';
+msg.image1alt = 'A dog';
+msg.text1 = 'This is a dog';
+msg.text2 = 'The dog is nice';
+msg.text3 = 'The dog bites';
+msg.text4 = 'Beware of dog';
+
 nh.wns.send("tag1", wnsPayload);
 
-var apnsPayload = {
-  "alert" : "You got your emails.",
-  "badge" : 9,
-  "sound" : "bingbong.aiff"
-}
+var msg = nh.apns.createPayload();
+msg.alert = "You got your emails";
+msg.badge = 9;
+msg.sound = 'bingbong.aiff';
 
 nh.apns.send("tag2", apnsPayload, function(err, response) {...});
 ```
