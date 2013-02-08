@@ -6,15 +6,9 @@ Below is a quick snippet for how to use the new api. In the snippet below a new 
 ```javascript
 var azure = require('azure');
 
-var credentials = {
-  wns:{
-    packageSid: "...",
-    clientSecret: "..."
-  },
-  apns:{
-    keyData: "...",
-    certData: "..."
-  }
+var credentials = new azure.Credentials() 
+  wns: = new azure.WnsCredential(packageSid, clientSecret),
+  apns = new azure.ApnsCredential(keydata, certData);
 }
 
 var nhs = azure.createNotificationHubService(conn);
