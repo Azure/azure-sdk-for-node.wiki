@@ -22,12 +22,13 @@ credentials.wns = new azure.WnsCredential(packageSid, clientSecret),
 credentials.apns = new azure.ApnsCredential(keydata, certData);
 
 //conn is either a service level or entity level connection string
-var nhs = azure.createNotificationHubService(conn);
+var nhs = azure.createNotificationHubService(conn, hub);
 
-var nh = nhs.createNotificationHub('myhub', credentials);
+//to create a new hub
+nhs.createNotificationHub(name, credentials, function(err, response){..});
 
 //send using wns
-var msg = nh.wins.createTileSquarePeekImageAndText01(language);
+var msg = nhs.wins.createTileSquarePeekImageAndText01(language);
 msg.image1src = 'http://foobar.com/dog.jpg';
 msg.image1alt = 'A dog';
 msg.text1 = 'This is a dog';
@@ -35,7 +36,7 @@ msg.text2 = 'The dog is nice';
 msg.text3 = 'The dog bites';
 msg.text4 = 'Beware of dog';
 
-nh.wns.sendTile("tag", msg, headers, function(err, response) {...});
+nhs.wns.sendTile('tag', msg, headers, function(err, response) {...});
 
 // send using apns
 var msg = nh.apns.createPayload();
@@ -43,7 +44,7 @@ msg.alert = "You got your emails";
 msg.badge = 9;
 msg.sound = 'bingbong.aiff';
 
-nh.apns.send("tag2", apnsPayload, function(err, response) {...});
+nhs.apns.send('tag2', apnsPayload, function(err, response) {...});
 
 var msg = {}
 msg.foo = "foo"
@@ -104,35 +105,35 @@ azure.ApnsCredential(keyData, certData)
 * keyData - apns key
 * certData - apns cert
 
-## NotificationHub
-
-### ctor
+### methods
 ```
 NotificationHubService.createNotificationHub(name, credentials) 
 ```
 * name - hub name
 * credentials - PushCredentials instance
 
-### properties
+## WnsPush
 
-* name - hub name
-* credentials - PushCredentials instance
+### ctor
+```
+WnsPush(pushCredentials)
+```
 
 ### methods
-
-```
-sendRaw(tag, stringPayload, headers, callback) 
-```
-* tag - tag for the payload
-* stringPayload - raw payload for the message
-* headers - wns headers
-* callback - callback with err and response
 
 ```
 send(tag, xmlString, headers, callback) 
 ```
 * tag - tag for the payload
 * xmlString - xml payload for the message
+* headers - wns headers
+* callback - callback with err and response
+
+```
+sendRaw(tag, stringPayload, headers, callback) 
+```
+* tag - tag for the payload
+* stringPayload - raw payload for the message
 * headers - wns headers
 * callback - callback with err and response
 
@@ -161,8 +162,9 @@ sendBadge(tag, badgePayload, headers, callback)
 * callback - callback with err and response
 
 ```
-tileSquarePeekImageAndText01 NotificationHub.wins.createTileSquarePeekImageAndText01(language)
+createTileSquarePeekImageAndText01(language)
 ``` 
+returns: tileSquarePeekImageAndText01
 
 * language - language override for tile
 
