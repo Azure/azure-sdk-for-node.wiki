@@ -111,12 +111,6 @@ NotificationHubService.createNotificationHub(name, credentials)
 
 ### methods
 
-nh.wns.sendRaw("tag", stringPayload, headers, function(err, response) {...});
-nh.wns.send("tag", xmlStringPayload, headers, function(err, response) {...});
-nh.wns.sendToast("tag", toastPayload, headers, function(err, response) {...});
-nh.wns.sendTile("tag", tilePayload, headers, function(err, response) {...});
-nh.wns.sendBadge("tag", badgePayload, headers, function(err, response) {...});
-
 ```
 sendRaw(tag, stringPayload, headers, callback) 
 ```
@@ -157,8 +151,6 @@ sendBadge(tag, badgePayload, headers, callback)
 * headers - wns headers
 * callback - callback with err and response
 
-
-
 ```
 tileSquarePeekImageAndText01 NotificationHub.wins.createTileSquarePeekImageAndText01(language)
 ``` 
@@ -174,6 +166,4 @@ tileSquarePeekImageAndText01 NotificationHub.wins.createTileSquarePeekImageAndTe
 * text2 - second line of text
 * text3 - third line of text
 * text4 - fourth line of text.
-
-```
 
