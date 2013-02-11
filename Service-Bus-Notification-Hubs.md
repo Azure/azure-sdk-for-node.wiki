@@ -157,9 +157,9 @@ tileSquarePeekImageAndText01 NotificationHub.wins.createTileSquarePeekImageAndTe
 
 * language - language override for tile
 
-### tileSquarePeekImageAndText01
+## tileSquarePeekImageAndText01
 
-#### properties
+### properties
 * image1src - Source for the image
 * image1alt - alternate for the image
 * text1 - first line of text
