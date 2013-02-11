@@ -22,6 +22,7 @@ credentials.wns = new azure.WnsCredential(packageSid, clientSecret),
 credentials.apns = new azure.ApnsCredential(keydata, certData);
 
 //conn is either a service level or entity level connection string
+//hub is the hub to use for the app
 var nhs = azure.createNotificationHubService(conn, hub);
 
 //to create a new hub
