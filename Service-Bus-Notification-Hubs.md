@@ -21,9 +21,11 @@ var credentials = new azure.PushCredentials();
 credentials.wns = new azure.WnsCredential(packageSid, clientSecret),
 credentials.apns = new azure.ApnsCredential(keydata, certData);
 
+var hub='myhub';
+
 //conn is either a service level or entity level connection string
 //hub is the hub to use for the app
-var nhs = azure.createNotificationHubService(conn, hub);
+var nhs = azure.createNotificationHubService(conn, myhub);
 
 //to create a new hub
 nhs.createNotificationHub(name, credentials, function(err, response){..});
@@ -40,7 +42,7 @@ msg.text4 = 'Beware of dog';
 nhs.wns.sendTile('tag', msg, headers, function(err, response) {...});
 
 // send using apns
-var msg = nh.apns.createPayload();
+var msg = nhc.apns.createPayload();
 msg.alert = "You got your emails";
 msg.badge = 9;
 msg.sound = 'bingbong.aiff';
@@ -60,10 +62,13 @@ nh.send("tag3", msg, function(err, response) {...{);
 ## createNotificationHubService
 
 ```
-azure.createNotificationHubService(conn)
+azure.createNotificationHubService(conn, hub)
 ```
-Create a new notification hub service
-* conn - Service level or entity connection string
+returns NotificationHubService
+* conn - connection string
+* hub - hub name
+
+## NotificationHubService
 
 ## PushCredentials
 
@@ -108,7 +113,7 @@ azure.ApnsCredential(keyData, certData)
 
 ### methods
 ```
-NotificationHubService.createNotificationHub(name, credentials) 
+createNotificationHub(name, credentials) 
 ```
 * name - hub name
 * credentials - PushCredentials instance
