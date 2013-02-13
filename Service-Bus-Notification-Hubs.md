@@ -49,11 +49,12 @@ msg.sound = 'bingbong.aiff';
 
 nhs.apns.send('tag2', apnsPayload, function(err, response) {...});
 
+//send using a template
 var msg = {}
 msg.foo = "foo"
 msg.bar = "bar";
 
-nh.send("tag3", msg, function(err, response) {...{);
+nh.send("tag3", msg, function(err, response) {...});
 
 ```
 
