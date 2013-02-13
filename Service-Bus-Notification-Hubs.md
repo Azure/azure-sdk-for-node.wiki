@@ -31,7 +31,7 @@ var nhs = azure.createNotificationHubService(conn, myhub);
 nhs.createNotificationHub(name, credentials, function(err, response){..});
 
 //send using wns
-var msg = nhs.wins.createTileSquarePeekImageAndText01(language);
+var msg = nhs.wns.createTileSquarePeekImageAndText01(language);
 msg.image1src = 'http://foobar.com/dog.jpg';
 msg.image1alt = 'A dog';
 msg.text1 = 'This is a dog';
@@ -42,7 +42,7 @@ msg.text4 = 'Beware of dog';
 nhs.wns.sendTile('tag', msg, headers, function(err, response) {...});
 
 // send using apns
-var msg = nhc.apns.createPayload();
+var msg = nhs.apns.createPayload();
 msg.alert = "You got your emails";
 msg.badge = 9;
 msg.sound = 'bingbong.aiff';
