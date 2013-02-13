@@ -25,10 +25,10 @@ var hub='myhub';
 
 //conn is either a service level or entity level connection string
 //hub is the hub to use for the app
-var nhs = azure.createNotificationHubService(conn, myhub);
+var nhs = azure.createNotificationHubService(conn);
 
 //to create a new hub
-nhs.createNotificationHub(name, credentials, function(err, response){..});
+nhs.createNotificationHub(hub, credentials, function(err, response){..});
 
 //send using wns
 var msg = nhs.wns.createTileSquarePeekImageAndText01(language);
@@ -39,7 +39,7 @@ msg.text2 = 'The dog is nice';
 msg.text3 = 'The dog bites';
 msg.text4 = 'Beware of dog';
 
-nhs.wns.sendTile('tag', msg, headers, function(err, response) {...});
+nhs.wns.sendTile(hub, 'tag', msg, headers, function(err, response) {...});
 
 // send using apns
 var msg = nhs.apns.createPayload();
@@ -47,14 +47,14 @@ msg.alert = "You got your emails";
 msg.badge = 9;
 msg.sound = 'bingbong.aiff';
 
-nhs.apns.send('tag2', apnsPayload, function(err, response) {...});
+nhs.apns.send(hub,'tag2', apnsPayload, function(err, response) {...});
 
 //send using a template
 var msg = {}
 msg.foo = "foo"
 msg.bar = "bar";
 
-nh.send("tag3", msg, function(err, response) {...});
+nh.send(hub, "tag3", msg, function(err, response) {...});
 
 ```
 
@@ -63,11 +63,10 @@ nh.send("tag3", msg, function(err, response) {...});
 ## createNotificationHubService
 
 ```
-azure.createNotificationHubService(conn, hub)
+azure.createNotificationHubService(conn)
 ```
 returns NotificationHubService
 * conn - connection string
-* hub - hub name
 
 ## NotificationHubService
 
@@ -119,6 +118,16 @@ createNotificationHub(name, credentials)
 * name - hub name
 * credentials - PushCredentials instance
 
+```
+send(hub, tag, xmlString, headers, callback) 
+```
+* hub - hub to send message on
+* tag - tag for the payload
+* xmlString - xml payload for the message
+* headers - wns headers
+* callback - callback with err and response
+
+
 ## WnsPush
 
 ### ctor
@@ -129,40 +138,36 @@ WnsPush(pushCredentials)
 ### methods
 
 ```
-send(tag, xmlString, headers, callback) 
+sendRaw(hub, tag, stringPayload, headers, callback) 
 ```
-* tag - tag for the payload
-* xmlString - xml payload for the message
-* headers - wns headers
-* callback - callback with err and response
-
-```
-sendRaw(tag, stringPayload, headers, callback) 
-```
+* hub - hub to send message on
 * tag - tag for the payload
 * stringPayload - raw payload for the message
 * headers - wns headers
 * callback - callback with err and response
 
 ```
-sendToast(tag, toastPayload, headers, callback) 
+sendToast(hub, tag, toastPayload, headers, callback) 
 ```
+* hub - hub to send message on
 * tag - tag for the payload
 * toastPayload - toast JSON payload
 * headers - wns headers
 * callback - callback with err and response
 
 ```
-sendTile(tag, tilePayload, headers, callback) 
+sendTile(hub, tag, tilePayload, headers, callback) 
 ```
+* hub - hub to send message on
 * tag - tag for the payload
 * tilePayload - tile JSON payload
 * headers - wns headers
 * callback - callback with err and response
 
 ```
-sendBadge(tag, badgePayload, headers, callback) 
+sendBadge(hub, tag, badgePayload, headers, callback) 
 ```
+* hub - hub to send message on
 * tag - tag for the payload
 * badgePayload - badge JSON payload
 * headers - wns headers
@@ -184,4 +189,3 @@ returns: tileSquarePeekImageAndText01
 * text2 - second line of text
 * text3 - third line of text
 * text4 - fourth line of text.
-
