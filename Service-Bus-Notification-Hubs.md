@@ -17,9 +17,10 @@ Below is a quick snippet for how to use the new api. In the snippet below a new 
 ```javascript
 var azure = require('azure');
 
-var credentials = new azure.PushCredentials();
-credentials.wns = new azure.WnsCredential(packageSid, clientSecret),
-credentials.apns = new azure.ApnsCredential(keydata, certData);
+var credentials = {
+  wns: {packageSid:"...", clientSecret:"..."},
+  apns: {keyData:"...", certData:"...")
+};
 
 var hub='myhub';
 
@@ -30,16 +31,29 @@ var nhs = azure.createNotificationHubService(conn);
 //to create a new hub
 nhs.createNotificationHub(hub, credentials, function(err, response){..});
 
-//send using wns
-var msg = nhs.wns.createTileSquarePeekImageAndText01(language);
-msg.image1src = 'http://foobar.com/dog.jpg';
-msg.image1alt = 'A dog';
-msg.text1 = 'This is a dog';
-msg.text2 = 'The dog is nice';
-msg.text3 = 'The dog bites';
-msg.text4 = 'Beware of dog';
+//send using wns wit a payload object
+nhs.wns.sendTileSquarePeekImageAndText01(
+    hub,
+    tag,
+    {
+        image1src: 'http://foobar.com/dog.jpg',
+        image1alt: 'A dog',
+        text1: 'This is a dog',
+        text2: 'The dog is nice',
+        text3: 'The dog bites',
+        text4: 'Beware of dog'
+    },
+    function (error, result) {
+        currentAccessToken = error ? error.newAccessToken : result.newAccessToken;
+    });
 
-nhs.wns.sendTile(hub, 'tag', msg, headers, function(err, response) {...});
+//send using wns with flat params in order based on the definition as defined in the wns schema docs.
+
+nhs.wns.sendTileSquarePeekImageAndText01(hub, tag, 'http://foobar.com/dog.jpg', 'A dog', 'This is a dog', 'The dog is nice', 'The dog bites', 'Beware of dog', 
+  function(error, result) {
+      currentAccessToken = error ? error.newAccessToken : result.newAccessToken;
+  }
+);
 
 // send using apns
 var msg = nhs.apns.createPayload();
@@ -69,64 +83,22 @@ returns NotificationHubService
 * conn - connection string
 
 ## NotificationHubService
-
-## PushCredentials
-
-### ctor
-```
-azure.PushCredentails()
-```
-Create new push credentials
-
-### properties
-* wns - WnsCredential
-* apns - ApnsCredential
-
-## WnsCredential
-
-### ctor
-```
-azure.WnsCredential(packageSid, clientSecret)
-```
-* packageSid - wns package sid
-* clientSecret - wns client secret 
-
-### properties
-
-* packageSid - wns package sid
-* clientSecret - wns client secret
-
-## ApnsCredential
-
-### ctor
-```
-azure.ApnsCredential(keyData, certData)
-```
-
-* keyData - apns key 
-* certData - apns cert
-
-### properties
-
-* keyData - apns key
-* certData - apns cert
-
 ### methods
 ```
 createNotificationHub(name, credentials) 
 ```
 * name - hub name
-* credentials - PushCredentials instance
+* credentials - A hash containing wns and apns properties with the credentials.
 
 ```
 send(hub, tag, xmlString, headers, callback) 
 ```
+
 * hub - hub to send message on
 * tag - tag for the payload
 * xmlString - xml payload for the message
 * headers - wns headers
 * callback - callback with err and response
-
 
 ## WnsPush
 
@@ -138,54 +110,93 @@ WnsPush(pushCredentials)
 ### methods
 
 ```
-sendRaw(hub, tag, stringPayload, headers, callback) 
+send(hub, tag, payload, headers, callback) 
 ```
 * hub - hub to send message on
 * tag - tag for the payload
-* stringPayload - raw payload for the message
+* payload - xml string payload for the message
 * headers - wns headers
 * callback - callback with err and response
 
-```
-sendToast(hub, tag, toastPayload, headers, callback) 
-```
-* hub - hub to send message on
-* tag - tag for the payload
-* toastPayload - toast JSON payload
-* headers - wns headers
-* callback - callback with err and response
+### sendXYZ convenience methods
 
-```
-sendTile(hub, tag, tilePayload, headers, callback) 
-```
-* hub - hub to send message on
-* tag - tag for the payload
-* tilePayload - tile JSON payload
-* headers - wns headers
-* callback - callback with err and response
+Additional convenience methods will be provided for each Toast/Tile type
 
+* sendTileSquareBlock
+* sendTileSquareText01
+* sendTileSquareText02
+* sendTileSquareText03
+* sendTileSquareText04
+* sendTileWideText01
+* sendTileWideText02
+* sendTileWideText03
+* sendTileWideText04
+* sendTileWideText05
+* sendTileWideText06
+* sendTileWideText07
+* sendTileWideText08
+* sendTileWideText09
+* sendTileWideText10
+* sendTileWideText11
+* sendTileSquareImage
+* sendTileSquarePeekImageAndText01
+* sendTileSquarePeekImageAndText02
+* sendTileSquarePeekImageAndText03
+* sendTileSquarePeekImageAndText04
+* sendTileWideImage
+* sendTileWideImageCollection
+* sendTileWideImageAndText01
+* sendTileWideImageAndText02
+* sendTileWideBlockAndText01
+* sendTileWideBlockAndText02
+* sendTileWideSmallImageAndText01
+* sendTileWideSmallImageAndText02
+* sendTileWideSmallImageAndText03
+* sendTileWideSmallImageAndText04
+* sendTileWideSmallImageAndText05
+* sendTileWidePeekImageCollection01
+* sendTileWidePeekImageCollection02
+* sendTileWidePeekImageCollection03
+* sendTileWidePeekImageCollection04
+* sendTileWidePeekImageCollection05
+* sendTileWidePeekImageCollection06
+* sendTileWidePeekImageAndText01
+* sendTileWidePeekImageAndText02
+* sendTileWidePeekImage01
+* sendTileWidePeekImage02
+* sendTileWidePeekImage03
+* sendTileWidePeekImage04
+* sendTileWidePeekImage05
+* sendTileWidePeekImage06
+* sendToastText01
+* sendToastText02
+* sendToastText03
+* sendToastText04
+* sendToastImageAndText01
+* sendToastImageAndText02
+* sendToastImageAndText03
+* sendToastImageAndText04
+* sendBadge
+
+Each of the methods that send tile and toast notifications have two altenative parameter signatures:
+```javascript
+sendXYZ(hub, tag, payload, [options], [callback])
+sendXYZ(hub, tag, channel, string1, string2, ..., [options], [callback])
 ```
-sendBadge(hub, tag, badgePayload, headers, callback) 
+For the string param versions all parameters must be passed in the proper order per the binding schemas specified below: 
+
+* Tile: http://msdn.microsoft.com/en-us/library/windows/apps/hh761491.aspx
+* Toast: http://msdn.microsoft.com/en-us/library/windows/apps/hh761494.aspx
+* Badge: http://msdn.microsoft.com/en-us/library/windows/apps/hh779719.aspx
+
+For badge, the syntax is fixed.
+
+```javascript
+wns.sendBadge(channel, value, [options], [callback])
 ```
-* hub - hub to send message on
-* tag - tag for the payload
-* badgePayload - badge JSON payload
-* headers - wns headers
-* callback - callback with err and response
 
-```
-createTileSquarePeekImageAndText01(language)
-``` 
-returns: tileSquarePeekImageAndText01
+The value can be either a simple string or number, in which case it can assume values specified here, or it can be an object with 2 properties:
+* value [required] - one of the values specified here.
+* version [optional] - badge schema version (by default 1).
 
-* language - language override for tile
 
-## tileSquarePeekImageAndText01
-
-### properties
-* image1src - Source for the image
-* image1alt - alternate for the image
-* text1 - first line of text
-* text2 - second line of text
-* text3 - third line of text
-* text4 - fourth line of text.
