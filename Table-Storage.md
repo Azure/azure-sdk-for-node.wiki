@@ -103,7 +103,7 @@ Create a table with the given table name.  This will return an error if the tabl
 
 ## createTableIfNotExists(table, [options], callback)
 
-Creates a new table within a storage account if it doesnt exists.
+Creates a new table within a storage account if it doesn't exist.
 
 <dl>
   <dt>table</dt>
