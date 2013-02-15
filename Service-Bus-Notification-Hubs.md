@@ -187,7 +187,6 @@ For the string param versions all parameters must be passed in the proper order 
 
 * Tile: http://msdn.microsoft.com/en-us/library/windows/apps/hh761491.aspx
 * Toast: http://msdn.microsoft.com/en-us/library/windows/apps/hh761494.aspx
-* Badge: http://msdn.microsoft.com/en-us/library/windows/apps/hh779719.aspx
 
 For badge, the syntax is fixed.
 
@@ -196,7 +195,7 @@ sendBadge(channel, value, [options], [callback])
 ```
 
 The value can be either a simple string or number, in which case it can assume values specified here, or it can be an object with 2 properties:
-* value [required] - one of the values specified here.
+* value [required] - one of the values specified here http://msdn.microsoft.com/en-us/library/windows/apps/br212849.aspx
 * version [optional] - badge schema version (by default 1).
 
 
