@@ -192,7 +192,7 @@ For the string param versions all parameters must be passed in the proper order 
 For badge, the syntax is fixed.
 
 ```javascript
-wns.sendBadge(channel, value, [options], [callback])
+sendBadge(channel, value, [options], [callback])
 ```
 
 The value can be either a simple string or number, in which case it can assume values specified here, or it can be an object with 2 properties:
