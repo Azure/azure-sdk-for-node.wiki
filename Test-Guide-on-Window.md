@@ -66,7 +66,7 @@ npm install express
 ```
     When the web server is up running, just go to the localhost to test it through the web browser (e.g.
 http://localhost:1337 for blobuploader) to make sure the web site function as expected. 
-Repeat the above step for examples\myevents, and examples\tasklist\
+Repeat the above step for examples\myevents, and examples\tasklist
 
 
  
