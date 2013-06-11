@@ -1,4 +1,4 @@
-## Get Nodejs Runtime, NPM, and Git 
+## Get Node.js Runtime, NPM, and Git 
 1. From WebPI at http://www.windowsazure.com/en-us/downloads/?sdk=node, which will install nodejs runtime 0.6.20, NPM, Azure Powershell Tool and IISNode. 
 2. Or from nodejs.org at http://www.nodejs.org/download/ for latest nodejs runtime/NPM only.
 3. Install Git for Windows from [here](https://help.github.com/articles/set-up-git#platform-windows). 
