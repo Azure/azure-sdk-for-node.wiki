@@ -9,17 +9,17 @@
   git clone https://github.com/WindowsAzure/azure-sdk-for-node.git 
 ```
   then type command for the branch you like to run test (eg. dev branch here, if run on master branch, no need to run "git checkout dev" cmd below) 
-``` 
+```
 cd azure-sdk-for-node 
 git checkout dev 
-```     
+```    
 2. Run NPM package installation, At the same git bash console above, make sure all the npm packages installed success
 ```
     npm install 
 ```
 ## Azure Account Setup
 Launch cmd console as admin at your test folder\azure-sdk-for-node, at the cmd console, run the following: 
-``` 
+```
 set AZURE_APNS_CERTIFICATE_FILE=C:\test\cert2\yourpfxtfile.pfx 
 set AZURE_APNS_CERTIFICATE_KEY=your certificate key
 set AZURE_CERTIFICATE_FILE=C:\test\cert2\yourcertificatefile.cer 
