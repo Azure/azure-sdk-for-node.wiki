@@ -8,15 +8,18 @@
 ```
   git clone https://github.com/WindowsAzure/azure-sdk-for-node.git 
 ```
+
   then type command for the branch you like to run test (eg. dev branch here, if run on master branch, no need to run "git checkout dev" cmd below) 
 ```
 cd azure-sdk-for-node 
 git checkout dev 
-```    
+```
+
 2. Run NPM package installation, At the same git bash console above, make sure all the npm packages installed success
 ```
     npm install 
 ```
+
 ## Azure Account Setup
 Launch cmd console as admin at your test folder\azure-sdk-for-node, at the cmd console, run the following: 
 ```
@@ -39,12 +42,14 @@ set AZURE_WNS_SECRET_KEY=yourWNSkey
 set AZURE_GCM_KEY=yourGCMKey
 set NOCK_OFF=true 
 ```
+
 ## Run Test
 1. Run all unit test. Run the following cmd at cmd console of test folder\azure-sdk-for-node 
 ```
 npm test  
 ```
-2.Run test one by one. Go to yourtestfolder\azure-sdk-for-node\test\, edit the testlist.txt, put "# " at the beginning the line for the Unittest that not need to run, save testlist.txt file, run cmd
+
+2. Run test one by one. Go to yourtestfolder\azure-sdk-for-node\test\, edit the testlist.txt, put "# " at the beginning the line for the Unittest that not need to run, save testlist.txt file, run cmd
 ```
 npm test  
 ```
