@@ -53,3 +53,20 @@ npm test
 ```
 npm test  
 ```
+
+3. Run sample test. Make sure the compute emulator and storage emulator are started, and go to yourtestfolder\azure-sdk-for-node\examples\blobuploader\, run
+
+```
+node server.js 
+```
+    If any npm package missed, just run npm install to install the package (e.g. following is the cmd to install the express npm package most the example may depend on), then run "node server.js" again to start the server.
+
+```
+npm install express 
+```
+    When the web server is up running, just go to the localhost to test it through the web browser (e.g.
+http://localhost:1337 for blobuploader) to make sure the web site function as expected. 
+Repeat the above step for examples\myevents, and examples\tasklist\
+
+
+ 
