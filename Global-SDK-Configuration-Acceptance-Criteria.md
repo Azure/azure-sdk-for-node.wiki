@@ -4,7 +4,7 @@ There are different services provided by the node sdk such as:
 
 * service management
 * storage
-**  blob
+* * blob
 **  table
 **  queue
 * servicebus
