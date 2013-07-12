@@ -33,7 +33,7 @@ azure.configure("dev", function(c) {
 
 These changes will be observed when creating new objects that use that configuration parameter; existing objects will continue to use the ones they were created with.
 
-It also provides the concept of child configurations. Let us assume the following hierarchy of configurations.
+It also provides the concept of child configurations and lookup. Let us assume the following hierarchy of configurations.
 
                                                   [Root]
                                                      |
@@ -49,10 +49,24 @@ It also provides the concept of child configurations. Let us assume the followin
                                                |              |
                                            [East US]      [West US]
 
+
 NODE_ENV variable is set to Production.
-```javascript process.env.NODE_ENV = 'Production';```
+```javascript process.env.NODE_ENV = 'Production';
+azure.configure("Production", function (c)) {
+    c.servicebus("settingone", "valueone");
+    c.storage("ACCESS_KEY", "some value");
+});
+azure.configure("Test", function (c)) {
+    c.servicebus("settingtwo", "valueone");
+    c.storage("ACCESS_KEY", "some value");
+    //creating a child configuration
+    c.configure("East US", function(c2)) {
+        c2.createBlobService("Access_key" "blah1");
+    });
+});
+```
 
+Inside the application if a particular setting is required for a specific environment, then it will look for the setting in the configuration. If it is not found then it will look in its parent and so forth until it reaches the Root. If it is not found in the Root then it searches for the default global value for that specific setting to set the value.
 
-Talk about lookup.
 
 Talk about acceptance criteria.
