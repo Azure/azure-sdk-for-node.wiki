@@ -33,7 +33,25 @@ azure.configure("dev", function(c) {
 
 These changes will be observed when creating new objects that use that configuration parameter; existing objects will continue to use the ones they were created with.
 
-Talk about: It also provides the concept of child configurations.
+It also provides the concept of child configurations. Let us assume the following hierarchy of configurations.
+
+                                                  [Root]
+                                                     |
+                                                     |
+                                     ---------------------------------
+                                     |               |                |
+                                     |               |                |
+                                   [Dev]           [Test]         [Production]
+                                                     |
+                                                     |
+                                               ---------------
+                                               |              |
+                                               |              |
+                                           [East US]      [West US]
+
+NODE_ENV variable is set to Production.
+```javascript process.env.NODE_ENV = 'Production';```
+
 
 Talk about lookup.
 
