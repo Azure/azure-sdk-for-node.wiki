@@ -4,9 +4,9 @@ There are different services provided by the node sdk such as:
 
 * service management
 * storage
-* blob
-* table
-* queue
+**  blob
+**  table
+**  queue
 * servicebus
 * website management
 * sql azure
