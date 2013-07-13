@@ -1,5 +1,7 @@
 As a software developer I need to provide a mechanism to set up the environment configuration so that values of the environment variables can be configured seamlessly for different environments like "Dev", "test", "production", etc.
 
+**The primary focus of this story is to provide the ability to set the right credential settings for the right environment**
+
 There are different services provided by the node sdk such as:
 
 * service management
@@ -47,8 +49,12 @@ It also provides the concept of child configurations and lookup. Let us assume t
                                                ---------------
                                                |              |
                                                |              |
-                                           [East US]      [West US]
+                                           [Inventory]      [Payroll]
 
+
+NODE_ENV lets you select only one level below the root. If you need to select an environment below that then, you need to explicitly specify it.
+
+var c = azure.config(Test)(Inventory);
 
 NODE_ENV variable is set to Production.
 ```javascript process.env.NODE_ENV = 'Production';
@@ -66,7 +72,19 @@ azure.configure("Test", function (c)) {
 });
 ```
 
-Inside the application if a particular setting is required for a specific environment, then it will look for the setting in the configuration. If it is not found then it will look in its parent and so forth until it reaches the Root. If it is not found in the Root then it searches for the default global value for that specific setting to set the value.
+Inside the application if a particular setting is required for a specific environment, then it will look for the setting in the configuration. If it is not found then it will look in its parent and so forth until it reaches the Root. If it is not found in the Root then it searches for the Environment variables to set the value.
 
+
+Precedence of connection string over storage account and access key
 
 Talk about acceptance criteria.
+
+1. Set the default (Root) configuration and do not provide any configuration settings. Verify that (Payroll)(Test) looks up the root and sets the values of credentials provided over there
+
+2. Set the NODE_ENV to production. Create a blobservice. This blob service will use the credential settings provided for Production environment. Then change the NODE_ENV to Test. Now create a ServiceBus. This should use the settings of the Test envt.
+
+3. Same environment but two storage accounts. One for tableservice and the other for servicebus
+
+4. Specify a named environment and verify if its settings are set as default.
+
+5. Provide connection string, storage account and access key. The connection string should take precedence over the account and the access key for creating a blob service
