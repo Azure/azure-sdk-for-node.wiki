@@ -57,7 +57,9 @@ NODE_ENV lets you select only one level below the root. If you need to select an
 var c = azure.config(Test)(Inventory);
 
 NODE_ENV variable is set to Production.
-```javascript process.env.NODE_ENV = 'Production';
+
+```javascript 
+process.env.NODE_ENV = 'Production';
 azure.configure("Production", function (c)) {
     c.servicebus("settingone", "valueone");
     c.storage("ACCESS_KEY", "some value");
