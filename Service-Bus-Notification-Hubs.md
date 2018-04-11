@@ -19,7 +19,7 @@ var azure = require('azure');
 
 var credentials = {
   wns: {packageSid:"...", clientSecret:"..."},
-  apns: {keyData:"...", certData:"...")
+  apns: {keyData:"...", certData:"...") }
 };
 
 var hub='myhub';
